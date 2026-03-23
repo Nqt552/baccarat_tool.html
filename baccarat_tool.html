@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Baccarat Tool</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+    button { padding:10px 15px; margin:5px; font-size:16px; cursor:pointer; }
+    .player { background:blue; color:white; }
+    .banker { background:red; color:white; }
+    .tie { background:green; color:white; }
+    .box { margin-top:20px; }
+  </style>
+</head>
+<body>
+
+<h1>🎲 Baccarat Sảnh Tool</h1>
+
+<div>
+  <button class="player" onclick="addResult('P')">Player</button>
+  <button class="banker" onclick="addResult('B')">Banker</button>
+  <button class="tie" onclick="addResult('T')">Tie</button>
+  <button onclick="resetData()">Reset</button>
+</div>
+
+<div class="box">
+  <h2>Lịch sử:</h2>
+  <div id="history"></div>
+</div>
+
+<div class="box">
+  <h2>Thống kê:</h2>
+  <p id="stats"></p>
+</div>
+
+<div class="box">
+  <h2>Chuỗi hiện tại:</h2>
+  <p id="trend"></p>
+</div>
+
+<script>
+let history = [];
+
+function addResult(result){
+  history.push(result);
+  updateUI();
+}
+
+function resetData(){
+  history = [];
+  updateUI();
+}
+
+function updateUI(){
+  document.getElementById("history").innerText = history.join(" - ");
+
+  let p = history.filter(x => x==='P').length;
+  let b = history.filter(x => x==='B').length;
+  let t = history.filter(x => x==='T').length;
+
+  document.getElementById("stats").innerText =
+    `Player: ${p} | Banker: ${b} | Tie: ${t}`;
+
+  // Chuỗi hiện tại
+  let trend = "";
+  if(history.length > 0){
+    let last = history[history.length - 1];
+    let count = 1;
+    for(let i = history.length - 2; i >= 0; i--){
+      if(history[i] === last) count++;
+      else break;
+    }
+    trend = last + " x" + count;
+  }
+
+  document.getElementById("trend").innerText = trend;
+}
+</script>
+
+</body>
+</html>
